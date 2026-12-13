@@ -167,16 +167,18 @@ export default function Detail() {
           })}
         </GlassCard>
 
-        {prev || next ? (
-          <View style={{ flexDirection: 'row', gap: 12, marginTop: 4 }}>
-            <View style={{ flex: 1 }}>
-              {prev ? <Button kind="glass" label="‹  Previous" onPress={() => go(prev)} /> : null}
-            </View>
-            <View style={{ flex: 1 }}>
-              {next ? <Button kind="glass" label="Next  ›" onPress={() => go(next)} /> : null}
-            </View>
+        <View style={{ flexDirection: 'row', gap: 12, marginTop: 4 }}>
+          <View style={{ flex: 1 }}>
+            {prev ? <Button kind="glass" label="‹  Previous" onPress={() => go(prev)} /> : null}
           </View>
-        ) : null}
+          <View style={{ flex: 1 }}>
+            {next ? (
+              <Button kind="glass" label="Next  ›" onPress={() => go(next)} />
+            ) : (
+              <Button label="Home" onPress={() => router.dismissTo('/home')} />
+            )}
+          </View>
+        </View>
 
         <AppText variant="small" style={{ marginTop: 6 }}>
           {type === 'verse'

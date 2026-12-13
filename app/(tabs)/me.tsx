@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { AppText, GlassCard, Screen } from '../../src/components/ui';
 import { EmergencyNote } from '../../src/components/Emergency';
 import { QuranIdButton } from '../../src/components/QuranIdButton';
@@ -6,9 +5,8 @@ import { useAuth } from '../../src/lib/auth';
 import { useTheme } from '../../src/theme';
 
 export default function Me() {
-  const router = useRouter();
   const { toggle } = useTheme();
-  const { session, name, qfSub, isAdmin, signIn, signOut, busy, error } = useAuth();
+  const { session, name, qfSub, isAdmin, signIn, busy, error } = useAuth();
 
   return (
     <Screen tabs>
@@ -36,17 +34,7 @@ export default function Me() {
         </GlassCard>
       ) : null}
 
-      {session ? (
-        <GlassCard
-          onPress={async () => {
-            await signOut();
-            router.replace('/');
-          }}
-        >
-          <AppText variant="cardTitle">Sign out</AppText>
-          <AppText variant="muted">You can keep using WASL as a guest</AppText>
-        </GlassCard>
-      ) : (
+      {session ? null : (
         <GlassCard>
           <AppText variant="cardTitle">Sign in</AppText>
           <AppText variant="muted">Needed only for chat.</AppText>
